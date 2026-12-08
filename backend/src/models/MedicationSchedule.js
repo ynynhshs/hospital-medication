@@ -7,6 +7,8 @@ const medicationScheduleSchema = new mongoose.Schema({
   patientName: { type: String, default: '' },
   medicationName: { type: String, required: true },
   prescribedDose: { type: String, required: true },
+  dosageMg: { type: Number, min: 0, default: null },
+  doseUnit: { type: String, default: 'mg' },
   route: { type: String, default: 'Oral' },
   scheduledDateTime: { type: Date, required: true },
   assignment: { type: String, default: '' },

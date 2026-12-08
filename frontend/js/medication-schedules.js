@@ -7,6 +7,13 @@ function addCell(row, value) {
   row.appendChild(cell);
 }
 
+function formatDose(schedule) {
+  if (schedule.dosageMg != null) return `${schedule.dosageMg} mg`;
+  if (schedule.prescribedDose == null || schedule.prescribedDose === '') return '';
+  const unit = schedule.doseUnit || '';
+  return `${schedule.prescribedDose}${unit ? ` ${unit}` : ''}`;
+}
+
 async function loadSchedules() {
   try {
     const schedules = await apiFetch('/api/v1/medication-schedules');
@@ -16,7 +23,7 @@ async function loadSchedules() {
       addCell(row, new Date(schedule.scheduledDateTime).toLocaleString());
       addCell(row, `${schedule.patientName || ''} (${schedule.patientId})`);
       addCell(row, schedule.medicationName);
-      addCell(row, `${schedule.prescribedDose}`);
+      addCell(row, formatDose(schedule));
       addCell(row, schedule.route);
       addCell(row, schedule.status);
       scheduleRows.appendChild(row);

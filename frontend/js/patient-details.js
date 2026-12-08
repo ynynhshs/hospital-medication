@@ -25,6 +25,13 @@ function formatDetailDate(value) {
     : new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Manila' }).format(date);
 }
 
+function formatMedicationDose(amount, unit, dosageMg) {
+  if (dosageMg != null && dosageMg !== '') return `${dosageMg} mg`;
+  if (amount == null || amount === '') return '';
+  const suffix = unit || '';
+  return `${amount}${suffix ? ` ${suffix}` : ''}`;
+}
+
 function formatDetailBirthDate(value) {
   if (!value) return 'Not recorded';
   const date = new Date(value);
@@ -142,7 +149,7 @@ function renderPatientProfile(data, role) {
   const orderRows = data.orders.map((order) => [
     order.orderNumber,
     order.medicationName,
-    order.prescribedDose,
+    formatMedicationDose(order.prescribedDose, order.doseUnit, order.dosageMg),
     order.route,
     order.frequency,
     order.orderStatus,
@@ -150,7 +157,7 @@ function renderPatientProfile(data, role) {
   ]);
   const administrationRows = data.administrations.map((record) => [
     record.medicationName,
-    record.prescribedDose || record.actualDose,
+    formatMedicationDose(record.prescribedDose || record.actualDose, record.doseUnit, record.dosageMg),
     record.route,
     formatDetailDate(record.scheduledDateTime),
     formatDetailDate(record.actualAdministrationTime),
@@ -159,10 +166,20 @@ function renderPatientProfile(data, role) {
   ]);
   const scheduleRows = data.schedules.map((schedule) => [
     schedule.medicationName,
-    schedule.prescribedDose,
+    formatMedicationDose(schedule.prescribedDose, schedule.doseUnit, schedule.dosageMg),
     schedule.route,
     formatDetailDate(schedule.scheduledDateTime),
     schedule.status
+  ]);
+  const permissionRows = (data.medicationPermissions || []).map((permission) => [
+    permission.medicationName,
+    permission.allowed ? 'Allowed' : 'Not allowed',
+    permission.canInject ? 'Can inject' : 'Cannot inject',
+    permission.canTake ? 'Can take' : 'Cannot take',
+    permission.scheduledDateTime ? formatDetailDate(permission.scheduledDateTime) : '—',
+    permission.dosageMg == null ? '—' : `${permission.dosageMg} mg`,
+    permission.route,
+    permission.notes
   ]);
   const exceptionRows = data.exceptions.map((exception) => [
     exception.medicationName,
@@ -210,6 +227,7 @@ function renderPatientProfile(data, role) {
       ['Provider', patient.insurance?.provider],
       ['Member number', patient.insurance?.memberNo]
     ]),
+    renderRecordTable('Medication permissions', ['Medication', 'Permission', 'Inject', 'Take', 'Scheduled time', 'Dosage (mg)', 'Route', 'Notes'], permissionRows, 'medication-permissions', 'No medication permissions recorded.'),
     renderRecordTable('Medication orders', ['Order', 'Medication', 'Prescribed dose', 'Route', 'Frequency', 'Status', 'Start date'], orderRows, 'orders', 'No medication orders recorded.'),
     renderRecordTable('Medication administration history', ['Medication', 'Dose', 'Route', 'Scheduled time', 'Actual time', 'Status', 'Administered by'], administrationRows, 'administrations', 'No administration records.'),
     renderRecordTable('Scheduled doses', ['Medication', 'Dose', 'Route', 'Scheduled time', 'Status'], scheduleRows, 'schedules', 'No medication schedules recorded.'),

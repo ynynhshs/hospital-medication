@@ -112,12 +112,19 @@ async function getPatientMedicationData(patientId) {
     MedicationException.find({ patientId }).sort({ dateTime: -1 }).lean()
   ]);
   if (!patient) return null;
+  const patientData = serializePatient(patient);
+  const medicationPermissions = (patientData.medicationPermissions || []).sort((first, second) => {
+    const firstTime = first.scheduledDateTime ? new Date(first.scheduledDateTime).getTime() : Number.MAX_SAFE_INTEGER;
+    const secondTime = second.scheduledDateTime ? new Date(second.scheduledDateTime).getTime() : Number.MAX_SAFE_INTEGER;
+    return firstTime - secondTime;
+  });
   return {
-    patient: serializePatient(patient),
+    patient: patientData,
     orders,
     administrations,
     schedules,
-    exceptions
+    exceptions,
+    medicationPermissions
   };
 }
 

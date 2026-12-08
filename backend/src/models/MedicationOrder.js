@@ -11,6 +11,7 @@ const medicationOrderSchema = new mongoose.Schema({
   strength: { type: String, default: '' },
   dosageForm: { type: String, default: 'Tablet' },
   prescribedDose: { type: String, required: true },
+  dosageMg: { type: Number, min: 0, default: null },
   doseUnit: { type: String, default: 'mg' },
   route: { type: String, default: 'Oral' },
   frequency: { type: String, required: true },

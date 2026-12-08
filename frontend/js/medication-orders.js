@@ -31,7 +31,8 @@ async function loadOrders() {
       const card = document.createElement('article');
       card.className = 'card';
       addText(card, 'strong', `${order.orderNumber} — ${order.medicationName}`);
-      addText(card, 'p', `${order.patientName || order.patientId} | ${order.prescribedDose} ${order.doseUnit} | ${order.route}`);
+      const doseDisplay = order.dosageMg != null ? `${order.dosageMg} mg` : `${order.prescribedDose} ${order.doseUnit || ''}`.trim();
+      addText(card, 'p', `${order.patientName || order.patientId} | ${doseDisplay} | ${order.route}`);
       addText(card, 'p', `${order.frequency} | ${order.orderStatus} | ${order.verificationStatus}`);
       if (order.prnIndicator) addText(card, 'p', `PRN indication: ${order.prnIndication || 'Not specified'}`);
       if (

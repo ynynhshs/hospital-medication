@@ -2,6 +2,7 @@ const express = require('express');
 const MedicationOrder = require('../../models/MedicationOrder');
 const MedicationSchedule = require('../../models/MedicationSchedule');
 const { requireAuth, requireRole } = require('../../middleware/auth.middleware');
+const { dosageMgFromOrder } = require('../../lib/dosage');
 
 const router = express.Router();
 const scheduleWindowMs = 30 * 24 * 60 * 60 * 1000;
@@ -86,6 +87,8 @@ router.post('/generate', requireAuth, requireRole(['medication_admin', 'prescrib
           patientName: order.patientName,
           medicationName: order.medicationName,
           prescribedDose: order.prescribedDose,
+          dosageMg: order.dosageMg ?? dosageMgFromOrder(order),
+          doseUnit: order.doseUnit || 'mg',
           route: order.route,
           scheduledDateTime,
           assignment: order.prescriberName || 'Unassigned',

@@ -8,7 +8,7 @@
     "dev": "node --watch backend/src/server.js",
     "create:local-user": "node backend/scripts/create-local-user.js",
     "migrate:shared-db": "node backend/scripts/migrate-shared-database.js",
-    "test": "node --test ./tests/medication.test.js ./tests/patient-workflows.test.js"
+    "test": "node --test ./tests/medication.test.js ./tests/patient-workflows.test.js ./tests/patient-medication-permissions.test.js ./tests/user-creation.test.js"
   },
   "type": "commonjs",
   "dependencies": {

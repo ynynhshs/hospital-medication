@@ -13,6 +13,8 @@ const scheduleRoutes = require('./modules/medication-schedules/medication-schedu
 const adminRoutes = require('./modules/medication-administration/medication-administration.routes');
 const exceptionRoutes = require('./modules/medication-exceptions/medication-exceptions.routes');
 const historyRoutes = require('./modules/medication-history/medication-history.routes');
+const patientMedicationPermissionRoutes = require('./modules/patient-medication-permissions/patient-medication-permissions.routes');
+const userRoutes = require('./modules/users/users.routes');
 const alertRoutes = require('./modules/medication-alerts/medication-alerts.routes');
 const settingsRoutes = require('./modules/settings/settings.routes');
 const reportRoutes = require('./modules/reports/reports.routes');
@@ -41,7 +43,9 @@ app.use(buildSessionMiddleware());
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
+app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/patients', patientRoutes);
+app.use('/api/v1/patient-medication-permissions', patientMedicationPermissionRoutes);
 app.use('/api/v1/medication-catalog', catalogRoutes);
 app.use('/api/v1/medication-orders', orderRoutes);
 app.use('/api/v1/medication-reconciliation', reconciliationRoutes);

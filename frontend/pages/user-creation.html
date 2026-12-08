@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Creation</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>User Creation</h1>
+      <section class="card">
+        <h2>Create user account</h2>
+        <form id="user-creation-form">
+          <div class="row">
+            <label>First name <input type="text" id="firstName" required maxlength="100" /></label>
+            <label>Last name <input type="text" id="lastName" required maxlength="100" /></label>
+          </div>
+          <div class="row">
+            <label>Employee ID <input type="text" id="employeeId" required maxlength="100" /></label>
+            <label>Username <input type="text" id="username" required maxlength="100" /></label>
+          </div>
+          <label>Email <input type="email" id="email" required maxlength="254" /></label>
+          <label>Password <input type="password" id="password" required minlength="12" maxlength="256" autocomplete="new-password" /></label>
+          <label>Role
+            <select id="role" required>
+              <option value="nurse">Nurse</option>
+              <option value="prescriber">Prescriber</option>
+              <option value="pharmacist">Pharmacist</option>
+              <option value="medication_admin">Medication administrator</option>
+              <option value="medication_auditor">Medication auditor</option>
+            </select>
+          </label>
+          <button type="submit">Create user</button>
+        </form>
+        <p id="page-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <script src="/js/api.js"></script>
+    <script src="/js/user-creation.js"></script>
+  </body>
+</html>

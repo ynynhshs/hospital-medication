@@ -33,7 +33,18 @@ const patientSchema = new mongoose.Schema({
   insurance: {
     provider: { type: String, default: null },
     memberNo: { type: String, default: null }
-  }
+  },
+  medicationPermissions: [{
+    medicationName: { type: String, required: true, trim: true },
+    medicationCatalogId: { type: mongoose.Schema.Types.ObjectId, ref: 'MedicationCatalog', default: null },
+    allowed: { type: Boolean, required: true, default: false },
+    canInject: { type: Boolean, required: true, default: false },
+    canTake: { type: Boolean, required: true, default: false },
+    scheduledDateTime: { type: Date, default: null },
+    dosageMg: { type: Number, min: 0, default: null },
+    route: { type: String, trim: true, default: '' },
+    notes: { type: String, trim: true, default: '' }
+  }]
 }, {
   collection: 'patients',
   timestamps: true

@@ -5,6 +5,7 @@ const MedicationSchedule = require('../../models/MedicationSchedule');
 const Patient = require('../../models/Patient');
 const { requireAuth, requireRole } = require('../../middleware/auth.middleware');
 const { recordAudit } = require('../../lib/audit');
+const { dosageMgFromOrder } = require('../../lib/dosage');
 
 const router = express.Router();
 const objectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, 'A valid medication order ID is required.');
@@ -77,8 +78,13 @@ router.post('/', requireAuth, requireRole(['prescriber', 'medication_admin', 'ph
     }
 
     const orderNumber = `MED-${Date.now()}`;
+    const dosageMg = dosageMgFromOrder({
+      prescribedDose: payload.prescribedDose,
+      doseUnit: payload.doseUnit || 'mg'
+    });
     const order = await MedicationOrder.create({
       ...payload,
+      dosageMg,
       orderNumber,
       patientName: `${patient.firstName} ${patient.lastName}`,
       prescriberUserId: req.session.user.id,

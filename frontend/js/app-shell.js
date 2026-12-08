@@ -8,11 +8,13 @@
     { href: '/pages/medication-alerts.html', label: 'Medication alerts', icon: '!' },
     { href: '/pages/medication-reconciliation.html', label: 'Reconciliation', icon: '✓' },
     { href: '/pages/medication-catalog.html', label: 'Medication catalog', icon: '▤' },
+    { href: '/pages/patient-medication-permissions.html', label: 'Patient permissions', icon: '+' },
     { href: '/pages/medication-orders.html', label: 'Medication orders', icon: '＋' },
     { href: '/pages/medication-schedules.html', label: 'Medication schedules', icon: '◷' },
     { href: '/pages/medication-administration.html', label: 'Administration', icon: '✚' },
     { href: '/pages/medication-exceptions.html', label: 'Exceptions', icon: '◇' },
     { href: '/pages/reports.html', label: 'Reports', icon: '▥' },
+    { href: '/pages/user-creation.html', label: 'User creation', icon: '+', roles: ['medication_admin'] },
     { href: '/pages/settings.html', label: 'Settings', icon: '⚙', roles: ['medication_admin'] },
     { href: '/pages/audit-logs.html', label: 'Audit logs', icon: '≡', roles: ['medication_admin', 'medication_auditor'] }
   ];

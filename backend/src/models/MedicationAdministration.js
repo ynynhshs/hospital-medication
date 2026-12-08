@@ -9,6 +9,7 @@ const medicationAdministrationSchema = new mongoose.Schema({
   medicationName: { type: String, required: true },
   prescribedDose: { type: String, default: '' },
   actualDose: { type: String, default: '' },
+  dosageMg: { type: Number, min: 0, default: null },
   doseUnit: { type: String, default: 'mg' },
   route: { type: String, default: 'Oral' },
   scheduledDateTime: { type: Date, default: null },

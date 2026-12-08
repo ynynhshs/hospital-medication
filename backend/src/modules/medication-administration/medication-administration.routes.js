@@ -5,8 +5,10 @@ const MedicationAdministration = require('../../models/MedicationAdministration'
 const MedicationSchedule = require('../../models/MedicationSchedule');
 const MedicationOrder = require('../../models/MedicationOrder');
 const MedicationException = require('../../models/MedicationException');
+const Patient = require('../../models/Patient');
 const { requireAuth, requireRole } = require('../../middleware/auth.middleware');
 const { recordAudit } = require('../../lib/audit');
+const { dosageMgFromOrder, administrationMethodForRoute } = require('../../lib/dosage');
 
 const router = express.Router();
 const objectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, 'A valid MongoDB ID is required.');
@@ -65,6 +67,24 @@ router.post('/record', requireAuth, requireRole(['nurse', 'medication_admin', 'p
     }
     if (payload.doseUnit && payload.doseUnit !== order.doseUnit) {
       return res.status(409).json({ success: false, message: 'Dose unit does not match the verified order.' });
+    }
+    if (payload.status === 'Administered') {
+      const patient = await Patient.findOne({ patientId: order.patientId }).lean();
+      const patientPermission = (patient?.medicationPermissions || []).find((permission) => {
+        return permission.medicationName === order.medicationName;
+      });
+      if (patientPermission) {
+        if (!patientPermission.allowed) {
+          return res.status(403).json({ success: false, message: 'Patient is not permitted to receive this medication.' });
+        }
+        const administrationMethod = administrationMethodForRoute(order.route);
+        if (administrationMethod === 'Inject' && !patientPermission.canInject) {
+          return res.status(403).json({ success: false, message: 'Patient is not permitted to inject this medication.' });
+        }
+        if (administrationMethod === 'Take' && !patientPermission.canTake) {
+          return res.status(403).json({ success: false, message: 'Patient is not permitted to take this medication.' });
+        }
+      }
     }
     if (payload.status === 'Administered' && !payload.actualDose) {
       return res.status(400).json({ success: false, message: 'Actual dose is required when recording an administered dose.' });
@@ -133,6 +153,7 @@ router.post('/record', requireAuth, requireRole(['nurse', 'medication_admin', 'p
         medicationName: order.medicationName,
         prescribedDose: order.prescribedDose,
         actualDose: payload.actualDose || '',
+        dosageMg: schedule ? (schedule.dosageMg ?? dosageMgFromOrder(order)) : dosageMgFromOrder(order),
         doseUnit: payload.doseUnit || order.doseUnit,
         route: order.route,
         scheduledDateTime: schedule ? schedule.scheduledDateTime : null,

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Medication Permissions</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Patient Medication Permissions</h1>
+      <section class="card">
+        <h2>Record medication permission</h2>
+        <form id="permission-form">
+          <label>Patient ID <input type="text" id="patientId" required /></label>
+          <label>Medication name <input type="text" id="medicationName" required /></label>
+          <label class="inline-label"><input type="checkbox" id="allowed" /> Patient is allowed to receive this medicine</label>
+          <div class="row">
+            <label class="inline-label"><input type="checkbox" id="canInject" /> Can inject</label>
+            <label class="inline-label"><input type="checkbox" id="canTake" /> Can take / take orally</label>
+          </div>
+          <label>Route
+            <select id="route">
+              <option value="">Not specified</option>
+              <option>Oral</option>
+              <option>Intravenous</option>
+              <option>Intramuscular</option>
+              <option>Subcutaneous</option>
+              <option>Topical</option>
+              <option>Inhalation</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>Scheduled time <input type="datetime-local" id="scheduledDateTime" /></label>
+            <label>Dosage (mg) <input type="number" id="dosageMg" min="0" step="any" /></label>
+          </div>
+          <label>Notes <input type="text" id="notes" /></label>
+          <button type="submit">Save permission</button>
+        </form>
+        <p id="page-message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card" aria-labelledby="permissions-heading">
+        <h2 id="permissions-heading">Patient medication permissions</h2>
+        <label>Filter by patient ID <input type="text" id="patientFilter" /></label>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Medication</th>
+                <th>Allowed</th>
+                <th>Can inject</th>
+                <th>Can take</th>
+                <th>Scheduled time</th>
+                <th>Dosage (mg)</th>
+                <th>Route</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="permission-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/js/api.js"></script>
+    <script src="/js/patient-medication-permissions.js"></script>
+  </body>
+</html>
